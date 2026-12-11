@@ -3,8 +3,14 @@ import { useP5 } from '../composables/useP5'
 
 const { container } = useP5((p) => {
   p.setup = () => {
-    p.createCanvas(400, 400)
-    p.background(255, 0, 0)
+    p.createCanvas(600, 400)
+  }
+
+  p.draw = () => {
+    p.background(220)
+    p.fill(0)
+    p.noStroke()
+    p.circle(300, 200, 200)
   }
 })
 
@@ -14,6 +20,5 @@ function setContainer(element: unknown) {
 </script>
 
 <template>
-  <h1 class="p-8 text-3xl font-bold text-orange-500">Ejemplo 1</h1>
-  <div :ref="setContainer" class="px-8"></div>
+  <div :ref="setContainer"></div>
 </template>
