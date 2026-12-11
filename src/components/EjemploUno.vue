@@ -3,14 +3,14 @@ import { useP5 } from '../composables/useP5'
 
 const { container } = useP5((p) => {
   p.setup = () => {
-    p.createCanvas(600, 400)
+    p.createCanvas(640, 480)
   }
 
   p.draw = () => {
-    p.background(220)
-    p.fill(0)
+    p.background(255)
+    p.fill(220, 0, 0)
     p.noStroke()
-    p.circle(300, 200, 200)
+    p.circle(320, 240, 200)
   }
 })
 
@@ -20,5 +20,7 @@ function setContainer(element: unknown) {
 </script>
 
 <template>
-  <div :ref="setContainer"></div>
+  <div class="flex justify-center p-4">
+    <div :ref="setContainer" class="max-w-full overflow-auto shadow-md"></div>
+  </div>
 </template>
